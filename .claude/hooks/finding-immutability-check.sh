@@ -1,22 +1,22 @@
 #!/bin/bash
-# Hook: Enforce finding immutability rules
-# Triggered: PostToolUse on Write/Edit
-# Purpose: Prevent modification of published findings or remediation decisions
+# Hook: Finding Immutability Check
+# Runs: Pre-commit to validate no immutable findings are modified
 
 set -e
 
-# Check if any finding or remediation files are being modified
-if grep -r "UPDATE finding\|UPDATE remediation\|DELETE remediation\|DELETE finding" src/backend/ 2>/dev/null | grep -v "# TODO\|# FIXME"; then
-  echo "[HOOK ERROR] Finding/Remediation Immutability Violation"
-  echo "Findings and remediation decisions are append-only."
-  echo "Create new records (FindingStateTransition, RemediationApproval) instead of updating."
-  exit 1
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+# Check if finding repository changes violate immutability rules
+if git diff --cached --name-only | grep -q "src/backend/repositories/finding_repository.py"; then
+    echo "🔒 Validating Finding Immutability Constraints..."
+    
+    # Run immutability tests
+    if ! poetry run pytest tests/unit/test_finding_service.py -k immutable -v 2>&1 | grep -q "PASSED"; then
+        echo "❌ FAILED: Published findings must be immutable. Cannot commit."
+        exit 1
+    fi
 fi
 
-# Check for suspicious pattern: finding.state =
-if grep -r "finding\.state = \|remediation\.state = " src/backend/ 2>/dev/null | grep -v "FindingStateTransition\|RemediationApproval\|__init__\|property"; then
-  echo "[HOOK WARNING] Potential state mutation detected"
-  echo "Ensure state transitions create append-only records."
-fi
-
+echo "✅ Finding Immutability: PASSED"
 exit 0

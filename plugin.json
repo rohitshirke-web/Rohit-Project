@@ -1,0 +1,90 @@
+{
+  "name": "SecureGate GRC Platform",
+  "version": "1.0.0",
+  "description": "Enterprise governance, risk, and compliance (GRC) audit platform with AI-native architecture",
+  "type": "claude-plugin",
+  "author": "Rohit Shirke, Claude Code",
+  "license": "MIT",
+  "keywords": [
+    "grc",
+    "compliance",
+    "audit",
+    "governance",
+    "ai-native",
+    "harness-engine",
+    "secure-gate"
+  ],
+  "harness": {
+    "version": "v1",
+    "agents": [
+      "audit-planner-agent",
+      "remediation-tracker-agent"
+    ],
+    "skills": [
+      "sla-evaluator",
+      "finding-state-validator",
+      "evidence-validator"
+    ],
+    "hooks": [
+      "finding-immutability-check.sh",
+      "role-boundary-check.sh",
+      "sla-arithmetic-validator.sh",
+      "state-machine-check.sh",
+      "enforce-ac-tags.sh"
+    ],
+    "commands": [
+      "audit-status",
+      "validate-finding"
+    ]
+  },
+  "architecture": {
+    "pattern": "layered",
+    "layers": [
+      "controllers",
+      "services",
+      "repositories",
+      "domain",
+      "infrastructure"
+    ],
+    "database": "mysql",
+    "backend": "python-fastapi",
+    "frontend": "react",
+    "testing": "pytest-playwright"
+  },
+  "constraints": {
+    "no_hand_written_production_code": true,
+    "spec_is_truth": true,
+    "pr_only_merge": true,
+    "append_only_audit_trails": true,
+    "separation_of_duties": true,
+    "integer_day_sla_arithmetic": true
+  },
+  "specifications": {
+    "root": "specs/app_spec.md",
+    "features": [
+      "specs/controls-library_spec.md",
+      "specs/audit-plan_spec.md",
+      "specs/findings_spec.md",
+      "specs/sla-engine_spec.md",
+      "specs/remediation-workflow_spec.md",
+      "specs/dashboards_spec.md"
+    ]
+  },
+  "testing": {
+    "unit_tests": "tests/unit/*.py",
+    "architecture_tests": "tests/architecture/*.py",
+    "e2e_tests": "tests/e2e/*.spec.ts",
+    "coverage_target": 85
+  },
+  "ci_cd": {
+    "platform": "github-actions",
+    "workflows": [".github/workflows/ci.yml"],
+    "claude_code_integration": true
+  },
+  "documentation": {
+    "business_case": "docs/business-case.md",
+    "architecture": "docs/architecture.md",
+    "tdd_discipline": "docs/tdd.md",
+    "quick_start": "README.md"
+  }
+}
