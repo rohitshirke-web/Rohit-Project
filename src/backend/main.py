@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .controllers.controls_library_router import router as controls_router
+from .controllers.audit_router import router as audit_router
 
 app = FastAPI(
     title="SecureGate GRC Platform",
@@ -19,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(controls_router)
+app.include_router(audit_router)
 
 
 @app.get("/health")
