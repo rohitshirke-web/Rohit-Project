@@ -5,7 +5,7 @@ SLA tracking with integer-day arithmetic and escalation.
 
 ## Acceptance Criteria
 
-### AC-05: SLA Computation
+### SLA Computation
 
 Compute due dates based on severity (integer days only).
 
@@ -19,7 +19,7 @@ Severity rules:
 - MEDIUM: 60 days
 - LOW: 90 days
 
-### AC-05a: Edge Cases
+### Edge Cases
 
 Integer arithmetic handles:
 - Leap years (Feb 28 → Mar 10 on non-leap, Feb 28 → Mar 6 on leap)

@@ -5,7 +5,7 @@ Real-time compliance and remediation dashboards.
 
 ## Acceptance Criteria
 
-### AC-08: Escalation Workflow
+### Escalation Workflow
 
 Escalate overdue findings and notify stakeholders.
 
@@ -13,7 +13,7 @@ Escalate overdue findings and notify stakeholders.
 **When** escalation triggered
 **Then** manager notified, finding flagged, escalation log created
 
-### AC-09: Compliance Dashboards
+### Compliance Dashboards
 
 Display audit status, remediation progress, SLA compliance.
 

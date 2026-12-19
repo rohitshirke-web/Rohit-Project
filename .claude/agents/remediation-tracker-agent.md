@@ -11,20 +11,20 @@
 
 **Integration**:
 - Input: Finding state transitions, evidence uploads, deadline tracking
-- Output: Remediation status updates, escalation notifications, dashboards (AC-08, AC-09)
+- Output: Remediation status updates, escalation notifications, dashboards (, )
 - Tools: RemediationService, SLAService, EscalationService, UserManagementService
 
 **State Machine Orchestration**:
 
 ```
 Finding (OPEN → AWAITING_REVIEW)
-  ↓
+ ↓
 Evidence Upload (Reviewer validates)
-  ↓
+ ↓
 Approval (AWAITING_REVIEW → REMEDIATED | RE_OPEN)
-  ↓
+ ↓
 SLA Check (Escalate if overdue)
-  ↓
+ ↓
 Dashboard Update (Compliance metrics)
 ```
 

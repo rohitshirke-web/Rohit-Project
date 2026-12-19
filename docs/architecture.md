@@ -1,187 +1,187 @@
-# SecureGate: Architecture & Design
-
-**Version**: 1.0
-
-## 1. Layered Architecture Diagram
-
-```
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ          FastAPI Controllers (REST API)              ‚îÇ
-‚îÇ  /audits  /findings  /remediations  /users  /health ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-                   ‚îÇ
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ          Service Layer (Business Logic)              ‚îÇ
-‚îÇ  AuditService  FindingService  RemediationService   ‚îÇ
-‚îÇ  SlaService  EscalationService  DashboardService    ‚îÇ
-‚îÇ  UserManagementService  ControlsLibraryService     ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-                   ‚îÇ
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ       Repository Layer (Data Access)                ‚îÇ
-‚îÇ  AuditRepository  FindingRepository                 ‚îÇ
-‚îÇ  RemediationRepository  EscalationRepository        ‚îÇ
-‚îÇ  SlaRepository  ControlLibraryRepository            ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-                   ‚îÇ
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ          Domain Layer (Business Rules)              ‚îÇ
-‚îÇ  Entities  Enums  Exceptions  Value Objects         ‚îÇ
-‚îÇ  State Machines  SLA Rules  RBAC Permissions        ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-                   ‚îÇ
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ       Infrastructure Layer (Cross-Cutting)          ‚îÇ
-‚îÇ  Logging  Auth Middleware  Health Checks            ‚îÇ
-‚îÇ  Error Handling  Correlation IDs  Masking           ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-                   ‚îÇ
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ            MySQL Database (Persistent)              ‚îÇ
-‚îÇ  Tables: audits, findings, remediations, evidence   ‚îÇ
-‚îÇ  Append-only audit logs, versioned libraries        ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-```
-
-## 2. Data Flow: Audit-to-Remediation Lifecycle
-
-```
-1. ADMIN creates control library
-   ‚Üì (ControlsLibraryService.create)
-   
-2. AUDITOR plans audit
-   ‚Üì (AuditService.create_audit)
-   Audit state: PLANNED
-   
-3. AUDITOR records finding against control
-   ‚Üì (FindingService.record_finding)
-   Finding state: OPEN
-   SLA due_date computed (SlaService.compute_due_date)
-   Owner assigned
-   
-4. OWNER views finding, prepares remediation
-   ‚Üì (RemediationService.create_remediation)
-   Remediation state: OPEN
-   
-5. OWNER uploads evidence, submits for review
-   ‚Üì (RemediationService.mark_evidence_uploaded)
-   Finding state transitions: OPEN ‚Üí AWAITING_REVIEW
-   
-6. REVIEWER approves or rejects
-   ‚úì Approve: Finding ‚Üí REMEDIATED, Audit progresses
-   ‚úó Reject: Finding ‚Üí RE_OPEN, loop to step 4
-   
-7. All findings remediated
-   ‚Üì (AuditService.close_audit)
-   Audit state: CLOSED (immutable)
-```
-
-## 3. Key Architectural Patterns
-
-### 3.1 State Machine Validation
-Every entity with state follows a strict state diagram enforced at the Repository layer:
-- Audit: PLANNED ‚Üí IN_PROGRESS ‚Üí FINDINGS_RECORDED ‚Üí REMEDIATION_IN_PROGRESS ‚Üí CLOSED
-- Finding: OPEN ‚áÑ RE_OPEN ‚Üí AWAITING_REVIEW ‚Üí REMEDIATED
-- Remediation: OPEN ‚Üí IN_PROGRESS ‚Üí EVIDENCE_UPLOADED ‚Üí APPROVED
-
-**Enforcement**: Repository.transition_state() validates before updating
-
-### 3.2 Separation of Duties
-- **Finding owner** ‚â† **Remediation reviewer** (enforced at RemediationService.approve_remediation)
-- **Violation**: SeparationOfDutiesViolationException raised
-- **Audit trail**: Every approval records actor
-
-### 3.3 Append-Only Audit Logs
-Every state transition creates immutable history entry:
-```python
-{
-  "from_state": "OPEN",
-  "to_state": "AWAITING_REVIEW",
-  "transitioned_by": "auditor@example.com",
-  "at": "2026-12-19T13:11:00Z"
-}
-```
-No edits, only appends. Database constraint: no updates to history rows.
-
-### 3.4 Integer-Day SLA Arithmetic
-No floating-point calculations:
-```python
-due_date = created_at + timedelta(days=sla_days)  # Always integer days
-days_remaining = (due_date - now).days  # Integer, clamped to 0
-is_overdue = now > due_date  # Boolean check, not fractional
-```
-
-### 3.5 RBAC with Scoped Access
-- **ADMIN**: All findings, all audits, all users
-- **AUDITOR**: Create audits, record findings, view all
-- **OWNER**: View only assigned findings, submit remediations
-- **REVIEWER**: Approve remediations, escalate findings
-
-**Enforcement**: AuthMiddleware at controller layer, RoleBasedAccessControl in services
-
-### 3.6 Immutability Rules
-1. **Published control libraries**: Version bumped, cannot edit old version
-2. **Closed audits**: Transition blocked, no new findings allowed
-3. **Remediation decisions**: Logged with timestamp, actor, immutable
-4. **SLA computations**: Recorded at finding creation, not recalculated
-
-## 4. Technology Stack
-
-| Layer | Technology | Rationale |
-|-------|-----------|-----------|
-| API | FastAPI | Async, automatic OpenAPI docs, type safety |
-| ORM | SQLAlchemy | Flexible queries, audit trail support |
-| Database | MySQL | ACID transactions, proven for compliance |
-| Testing | pytest | Comprehensive, TDD-friendly |
-| UI Testing | Playwright | Cross-browser, headed & headless modes |
-| Logging | JSON structured | Machine-readable, searchable |
-
-## 5. Database Schema (Conceptual)
-
-```sql
--- Core entities
-audits (id, state, framework_id, target_end_date, created_at, closed_at)
-findings (id, audit_id, control_id, severity, state, owner, due_date, created_at)
-remediations (id, finding_id, owner, state, evidence_count, created_at, approved_at)
-evidence_uploads (id, remediation_id, file_name, file_path, uploaded_by, uploaded_at)
-escalations (id, finding_id, priority, state, created_at, resolved_at)
-
--- Reference data
-control_libraries (id, framework, version, state, published_at)
-controls (id, library_id, control_id, description, severity)
-users (id, email, role, is_active, created_at)
-
--- Audit trails
-audit_state_history (audit_id, from_state, to_state, transitioned_by, at)
-finding_state_history (finding_id, from_state, to_state, transitioned_by, at)
-remediation_approval_history (remediation_id, from_state, to_state, transitioned_by, at)
-```
-
-## 6. Deployment Architecture
-
-```
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ   React SPA     ‚îÇ  (Frontend, deployed to CDN)
-‚îÇ  (Port 3000)    ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-         ‚îÇ HTTPS
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ  FastAPI App    ‚îÇ  (Backend, deployed to container)
-‚îÇ  (Port 8000)    ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚î¨‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-         ‚îÇ JDBC
-‚îå‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚ñº‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îê
-‚îÇ  MySQL Server   ‚îÇ  (Persistent data)
-‚îÇ  (Port 3306)    ‚îÇ
-‚îî‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îò
-```
-
-**Scaling Strategy**:
-- API: Horizontal (multiple container instances, load balancer)
-- Database: Vertical (upgraded MySQL instance, read replicas for dashboards)
-- Storage: S3-compatible (for evidence files, out of scope MVP)
-
----
-
-**Last Updated**: 2026-12-19  
-**Next Review**: After Phase 3 (Frontend implementation)
+|#| |S|e|c|u|r|e|G|a|t|e|:| |A|r|c|h|i|t|e|c|t|u|r|e| |&| |D|e|s|i|g|n|
+|
+|*|*|V|e|r|s|i|o|n|*|*|:| |1|.|0|
+|
+|#|#| |1|.| |L|a|y|e|r|e|d| |A|r|c|h|i|t|e|c|t|u|r|e| |D|i|a|g|r|a|m|
+|
+|`|`|`|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |F|a|s|t|A|P|I| |C|o|n|t|r|o|l|l|e|r|s| |(|R|E|S|T| |A|P|I|)| |‚|î|Ç|
+|‚|î|Ç| |/|a|u|d|i|t|s| |/|f|i|n|d|i|n|g|s| |/|r|e|m|e|d|i|a|t|i|o|n|s| |/|u|s|e|r|s| |/|h|e|a|l|t|h| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |S|e|r|v|i|c|e| |L|a|y|e|r| |(|B|u|s|i|n|e|s|s| |L|o|g|i|c|)| |‚|î|Ç|
+|‚|î|Ç| |A|u|d|i|t|S|e|r|v|i|c|e| |F|i|n|d|i|n|g|S|e|r|v|i|c|e| |R|e|m|e|d|i|a|t|i|o|n|S|e|r|v|i|c|e| |‚|î|Ç|
+|‚|î|Ç| |S|l|a|S|e|r|v|i|c|e| |E|s|c|a|l|a|t|i|o|n|S|e|r|v|i|c|e| |D|a|s|h|b|o|a|r|d|S|e|r|v|i|c|e| |‚|î|Ç|
+|‚|î|Ç| |U|s|e|r|M|a|n|a|g|e|m|e|n|t|S|e|r|v|i|c|e| |C|o|n|t|r|o|l|s|L|i|b|r|a|r|y|S|e|r|v|i|c|e| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |R|e|p|o|s|i|t|o|r|y| |L|a|y|e|r| |(|D|a|t|a| |A|c|c|e|s|s|)| |‚|î|Ç|
+|‚|î|Ç| |A|u|d|i|t|R|e|p|o|s|i|t|o|r|y| |F|i|n|d|i|n|g|R|e|p|o|s|i|t|o|r|y| |‚|î|Ç|
+|‚|î|Ç| |R|e|m|e|d|i|a|t|i|o|n|R|e|p|o|s|i|t|o|r|y| |E|s|c|a|l|a|t|i|o|n|R|e|p|o|s|i|t|o|r|y| |‚|î|Ç|
+|‚|î|Ç| |S|l|a|R|e|p|o|s|i|t|o|r|y| |C|o|n|t|r|o|l|L|i|b|r|a|r|y|R|e|p|o|s|i|t|o|r|y| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |D|o|m|a|i|n| |L|a|y|e|r| |(|B|u|s|i|n|e|s|s| |R|u|l|e|s|)| |‚|î|Ç|
+|‚|î|Ç| |E|n|t|i|t|i|e|s| |E|n|u|m|s| |E|x|c|e|p|t|i|o|n|s| |V|a|l|u|e| |O|b|j|e|c|t|s| |‚|î|Ç|
+|‚|î|Ç| |S|t|a|t|e| |M|a|c|h|i|n|e|s| |S|L|A| |R|u|l|e|s| |R|B|A|C| |P|e|r|m|i|s|s|i|o|n|s| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |I|n|f|r|a|s|t|r|u|c|t|u|r|e| |L|a|y|e|r| |(|C|r|o|s|s|-|C|u|t|t|i|n|g|)| |‚|î|Ç|
+|‚|î|Ç| |L|o|g|g|i|n|g| |A|u|t|h| |M|i|d|d|l|e|w|a|r|e| |H|e|a|l|t|h| |C|h|e|c|k|s| |‚|î|Ç|
+|‚|î|Ç| |E|r|r|o|r| |H|a|n|d|l|i|n|g| |C|o|r|r|e|l|a|t|i|o|n| |I|D|s| |M|a|s|k|i|n|g| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |M|y|S|Q|L| |D|a|t|a|b|a|s|e| |(|P|e|r|s|i|s|t|e|n|t|)| |‚|î|Ç|
+|‚|î|Ç| |T|a|b|l|e|s|:| |a|u|d|i|t|s|,| |f|i|n|d|i|n|g|s|,| |r|e|m|e|d|i|a|t|i|o|n|s|,| |e|v|i|d|e|n|c|e| |‚|î|Ç|
+|‚|î|Ç| |A|p|p|e|n|d|-|o|n|l|y| |a|u|d|i|t| |l|o|g|s|,| |v|e|r|s|i|o|n|e|d| |l|i|b|r|a|r|i|e|s| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+|`|`|`|
+|
+|#|#| |2|.| |D|a|t|a| |F|l|o|w|:| |A|u|d|i|t|-|t|o|-|R|e|m|e|d|i|a|t|i|o|n| |L|i|f|e|c|y|c|l|e|
+|
+|`|`|`|
+|1|.| |A|D|M|I|N| |c|r|e|a|t|e|s| |c|o|n|t|r|o|l| |l|i|b|r|a|r|y|
+| |‚|Ü|ì| |(|C|o|n|t|r|o|l|s|L|i|b|r|a|r|y|S|e|r|v|i|c|e|.|c|r|e|a|t|e|)|
+| |
+|2|.| |A|U|D|I|T|O|R| |p|l|a|n|s| |a|u|d|i|t|
+| |‚|Ü|ì| |(|A|u|d|i|t|S|e|r|v|i|c|e|.|c|r|e|a|t|e|_|a|u|d|i|t|)|
+| |A|u|d|i|t| |s|t|a|t|e|:| |P|L|A|N|N|E|D|
+| |
+|3|.| |A|U|D|I|T|O|R| |r|e|c|o|r|d|s| |f|i|n|d|i|n|g| |a|g|a|i|n|s|t| |c|o|n|t|r|o|l|
+| |‚|Ü|ì| |(|F|i|n|d|i|n|g|S|e|r|v|i|c|e|.|r|e|c|o|r|d|_|f|i|n|d|i|n|g|)|
+| |F|i|n|d|i|n|g| |s|t|a|t|e|:| |O|P|E|N|
+| |S|L|A| |d|u|e|_|d|a|t|e| |c|o|m|p|u|t|e|d| |(|S|l|a|S|e|r|v|i|c|e|.|c|o|m|p|u|t|e|_|d|u|e|_|d|a|t|e|)|
+| |O|w|n|e|r| |a|s|s|i|g|n|e|d|
+| |
+|4|.| |O|W|N|E|R| |v|i|e|w|s| |f|i|n|d|i|n|g|,| |p|r|e|p|a|r|e|s| |r|e|m|e|d|i|a|t|i|o|n|
+| |‚|Ü|ì| |(|R|e|m|e|d|i|a|t|i|o|n|S|e|r|v|i|c|e|.|c|r|e|a|t|e|_|r|e|m|e|d|i|a|t|i|o|n|)|
+| |R|e|m|e|d|i|a|t|i|o|n| |s|t|a|t|e|:| |O|P|E|N|
+| |
+|5|.| |O|W|N|E|R| |u|p|l|o|a|d|s| |e|v|i|d|e|n|c|e|,| |s|u|b|m|i|t|s| |f|o|r| |r|e|v|i|e|w|
+| |‚|Ü|ì| |(|R|e|m|e|d|i|a|t|i|o|n|S|e|r|v|i|c|e|.|m|a|r|k|_|e|v|i|d|e|n|c|e|_|u|p|l|o|a|d|e|d|)|
+| |F|i|n|d|i|n|g| |s|t|a|t|e| |t|r|a|n|s|i|t|i|o|n|s|:| |O|P|E|N| |‚|Ü|í| |A|W|A|I|T|I|N|G|_|R|E|V|I|E|W|
+| |
+|6|.| |R|E|V|I|E|W|E|R| |a|p|p|r|o|v|e|s| |o|r| |r|e|j|e|c|t|s|
+| |‚|ú|ì| |A|p|p|r|o|v|e|:| |F|i|n|d|i|n|g| |‚|Ü|í| |R|E|M|E|D|I|A|T|E|D|,| |A|u|d|i|t| |p|r|o|g|r|e|s|s|e|s|
+| |‚|ú|ó| |R|e|j|e|c|t|:| |F|i|n|d|i|n|g| |‚|Ü|í| |R|E|_|O|P|E|N|,| |l|o|o|p| |t|o| |s|t|e|p| |4|
+| |
+|7|.| |A|l|l| |f|i|n|d|i|n|g|s| |r|e|m|e|d|i|a|t|e|d|
+| |‚|Ü|ì| |(|A|u|d|i|t|S|e|r|v|i|c|e|.|c|l|o|s|e|_|a|u|d|i|t|)|
+| |A|u|d|i|t| |s|t|a|t|e|:| |C|L|O|S|E|D| |(|i|m|m|u|t|a|b|l|e|)|
+|`|`|`|
+|
+|#|#| |3|.| |K|e|y| |A|r|c|h|i|t|e|c|t|u|r|a|l| |P|a|t|t|e|r|n|s|
+|
+|#|#|#| |3|.|1| |S|t|a|t|e| |M|a|c|h|i|n|e| |V|a|l|i|d|a|t|i|o|n|
+|E|v|e|r|y| |e|n|t|i|t|y| |w|i|t|h| |s|t|a|t|e| |f|o|l|l|o|w|s| |a| |s|t|r|i|c|t| |s|t|a|t|e| |d|i|a|g|r|a|m| |e|n|f|o|r|c|e|d| |a|t| |t|h|e| |R|e|p|o|s|i|t|o|r|y| |l|a|y|e|r|:|
+|-| |A|u|d|i|t|:| |P|L|A|N|N|E|D| |‚|Ü|í| |I|N|_|P|R|O|G|R|E|S|S| |‚|Ü|í| |F|I|N|D|I|N|G|S|_|R|E|C|O|R|D|E|D| |‚|Ü|í| |R|E|M|E|D|I|A|T|I|O|N|_|I|N|_|P|R|O|G|R|E|S|S| |‚|Ü|í| |C|L|O|S|E|D|
+|-| |F|i|n|d|i|n|g|:| |O|P|E|N| |‚|á|Ñ| |R|E|_|O|P|E|N| |‚|Ü|í| |A|W|A|I|T|I|N|G|_|R|E|V|I|E|W| |‚|Ü|í| |R|E|M|E|D|I|A|T|E|D|
+|-| |R|e|m|e|d|i|a|t|i|o|n|:| |O|P|E|N| |‚|Ü|í| |I|N|_|P|R|O|G|R|E|S|S| |‚|Ü|í| |E|V|I|D|E|N|C|E|_|U|P|L|O|A|D|E|D| |‚|Ü|í| |A|P|P|R|O|V|E|D|
+|
+|*|*|E|n|f|o|r|c|e|m|e|n|t|*|*|:| |R|e|p|o|s|i|t|o|r|y|.|t|r|a|n|s|i|t|i|o|n|_|s|t|a|t|e|(|)| |v|a|l|i|d|a|t|e|s| |b|e|f|o|r|e| |u|p|d|a|t|i|n|g|
+|
+|#|#|#| |3|.|2| |S|e|p|a|r|a|t|i|o|n| |o|f| |D|u|t|i|e|s|
+|-| |*|*|F|i|n|d|i|n|g| |o|w|n|e|r|*|*| |‚|â|†| |*|*|R|e|m|e|d|i|a|t|i|o|n| |r|e|v|i|e|w|e|r|*|*| |(|e|n|f|o|r|c|e|d| |a|t| |R|e|m|e|d|i|a|t|i|o|n|S|e|r|v|i|c|e|.|a|p|p|r|o|v|e|_|r|e|m|e|d|i|a|t|i|o|n|)|
+|-| |*|*|V|i|o|l|a|t|i|o|n|*|*|:| |S|e|p|a|r|a|t|i|o|n|O|f|D|u|t|i|e|s|V|i|o|l|a|t|i|o|n|E|x|c|e|p|t|i|o|n| |r|a|i|s|e|d|
+|-| |*|*|A|u|d|i|t| |t|r|a|i|l|*|*|:| |E|v|e|r|y| |a|p|p|r|o|v|a|l| |r|e|c|o|r|d|s| |a|c|t|o|r|
+|
+|#|#|#| |3|.|3| |A|p|p|e|n|d|-|O|n|l|y| |A|u|d|i|t| |L|o|g|s|
+|E|v|e|r|y| |s|t|a|t|e| |t|r|a|n|s|i|t|i|o|n| |c|r|e|a|t|e|s| |i|m|m|u|t|a|b|l|e| |h|i|s|t|o|r|y| |e|n|t|r|y|:|
+|`|`|`|p|y|t|h|o|n|
+|{|
+| |"|f|r|o|m|_|s|t|a|t|e|"|:| |"|O|P|E|N|"|,|
+| |"|t|o|_|s|t|a|t|e|"|:| |"|A|W|A|I|T|I|N|G|_|R|E|V|I|E|W|"|,|
+| |"|t|r|a|n|s|i|t|i|o|n|e|d|_|b|y|"|:| |"|a|u|d|i|t|o|r|@|e|x|a|m|p|l|e|.|c|o|m|"|,|
+| |"|a|t|"|:| |"|2|0|2|6|-|1|2|-|1|9|T|1|3|:|1|1|:|0|0|Z|"|
+|}|
+|`|`|`|
+|N|o| |e|d|i|t|s|,| |o|n|l|y| |a|p|p|e|n|d|s|.| |D|a|t|a|b|a|s|e| |c|o|n|s|t|r|a|i|n|t|:| |n|o| |u|p|d|a|t|e|s| |t|o| |h|i|s|t|o|r|y| |r|o|w|s|.|
+|
+|#|#|#| |3|.|4| |I|n|t|e|g|e|r|-|D|a|y| |S|L|A| |A|r|i|t|h|m|e|t|i|c|
+|N|o| |f|l|o|a|t|i|n|g|-|p|o|i|n|t| |c|a|l|c|u|l|a|t|i|o|n|s|:|
+|`|`|`|p|y|t|h|o|n|
+|d|u|e|_|d|a|t|e| |=| |c|r|e|a|t|e|d|_|a|t| |+| |t|i|m|e|d|e|l|t|a|(|d|a|y|s|=|s|l|a|_|d|a|y|s|)| |#| |A|l|w|a|y|s| |i|n|t|e|g|e|r| |d|a|y|s|
+|d|a|y|s|_|r|e|m|a|i|n|i|n|g| |=| |(|d|u|e|_|d|a|t|e| |-| |n|o|w|)|.|d|a|y|s| |#| |I|n|t|e|g|e|r|,| |c|l|a|m|p|e|d| |t|o| |0|
+|i|s|_|o|v|e|r|d|u|e| |=| |n|o|w| |>| |d|u|e|_|d|a|t|e| |#| |B|o|o|l|e|a|n| |c|h|e|c|k|,| |n|o|t| |f|r|a|c|t|i|o|n|a|l|
+|`|`|`|
+|
+|#|#|#| |3|.|5| |R|B|A|C| |w|i|t|h| |S|c|o|p|e|d| |A|c|c|e|s|s|
+|-| |*|*|A|D|M|I|N|*|*|:| |A|l|l| |f|i|n|d|i|n|g|s|,| |a|l|l| |a|u|d|i|t|s|,| |a|l|l| |u|s|e|r|s|
+|-| |*|*|A|U|D|I|T|O|R|*|*|:| |C|r|e|a|t|e| |a|u|d|i|t|s|,| |r|e|c|o|r|d| |f|i|n|d|i|n|g|s|,| |v|i|e|w| |a|l|l|
+|-| |*|*|O|W|N|E|R|*|*|:| |V|i|e|w| |o|n|l|y| |a|s|s|i|g|n|e|d| |f|i|n|d|i|n|g|s|,| |s|u|b|m|i|t| |r|e|m|e|d|i|a|t|i|o|n|s|
+|-| |*|*|R|E|V|I|E|W|E|R|*|*|:| |A|p|p|r|o|v|e| |r|e|m|e|d|i|a|t|i|o|n|s|,| |e|s|c|a|l|a|t|e| |f|i|n|d|i|n|g|s|
+|
+|*|*|E|n|f|o|r|c|e|m|e|n|t|*|*|:| |A|u|t|h|M|i|d|d|l|e|w|a|r|e| |a|t| |c|o|n|t|r|o|l|l|e|r| |l|a|y|e|r|,| |R|o|l|e|B|a|s|e|d|A|c|c|e|s|s|C|o|n|t|r|o|l| |i|n| |s|e|r|v|i|c|e|s|
+|
+|#|#|#| |3|.|6| |I|m|m|u|t|a|b|i|l|i|t|y| |R|u|l|e|s|
+|1|.| |*|*|P|u|b|l|i|s|h|e|d| |c|o|n|t|r|o|l| |l|i|b|r|a|r|i|e|s|*|*|:| |V|e|r|s|i|o|n| |b|u|m|p|e|d|,| |c|a|n|n|o|t| |e|d|i|t| |o|l|d| |v|e|r|s|i|o|n|
+|2|.| |*|*|C|l|o|s|e|d| |a|u|d|i|t|s|*|*|:| |T|r|a|n|s|i|t|i|o|n| |b|l|o|c|k|e|d|,| |n|o| |n|e|w| |f|i|n|d|i|n|g|s| |a|l|l|o|w|e|d|
+|3|.| |*|*|R|e|m|e|d|i|a|t|i|o|n| |d|e|c|i|s|i|o|n|s|*|*|:| |L|o|g|g|e|d| |w|i|t|h| |t|i|m|e|s|t|a|m|p|,| |a|c|t|o|r|,| |i|m|m|u|t|a|b|l|e|
+|4|.| |*|*|S|L|A| |c|o|m|p|u|t|a|t|i|o|n|s|*|*|:| |R|e|c|o|r|d|e|d| |a|t| |f|i|n|d|i|n|g| |c|r|e|a|t|i|o|n|,| |n|o|t| |r|e|c|a|l|c|u|l|a|t|e|d|
+|
+|#|#| |4|.| |T|e|c|h|n|o|l|o|g|y| |S|t|a|c|k|
+|
+||| |L|a|y|e|r| ||| |T|e|c|h|n|o|l|o|g|y| ||| |R|a|t|i|o|n|a|l|e| |||
+|||-|-|-|-|-|-|-|||-|-|-|-|-|-|-|-|-|-|-|||-|-|-|-|-|-|-|-|-|-|-|||
+||| |A|P|I| ||| |F|a|s|t|A|P|I| ||| |A|s|y|n|c|,| |a|u|t|o|m|a|t|i|c| |O|p|e|n|A|P|I| |d|o|c|s|,| |t|y|p|e| |s|a|f|e|t|y| |||
+||| |O|R|M| ||| |S|Q|L|A|l|c|h|e|m|y| ||| |F|l|e|x|i|b|l|e| |q|u|e|r|i|e|s|,| |a|u|d|i|t| |t|r|a|i|l| |s|u|p|p|o|r|t| |||
+||| |D|a|t|a|b|a|s|e| ||| |M|y|S|Q|L| ||| |A|C|I|D| |t|r|a|n|s|a|c|t|i|o|n|s|,| |p|r|o|v|e|n| |f|o|r| |c|o|m|p|l|i|a|n|c|e| |||
+||| |T|e|s|t|i|n|g| ||| |p|y|t|e|s|t| ||| |C|o|m|p|r|e|h|e|n|s|i|v|e|,| |T|D|D|-|f|r|i|e|n|d|l|y| |||
+||| |U|I| |T|e|s|t|i|n|g| ||| |P|l|a|y|w|r|i|g|h|t| ||| |C|r|o|s|s|-|b|r|o|w|s|e|r|,| |h|e|a|d|e|d| |&| |h|e|a|d|l|e|s|s| |m|o|d|e|s| |||
+||| |L|o|g|g|i|n|g| ||| |J|S|O|N| |s|t|r|u|c|t|u|r|e|d| ||| |M|a|c|h|i|n|e|-|r|e|a|d|a|b|l|e|,| |s|e|a|r|c|h|a|b|l|e| |||
+|
+|#|#| |5|.| |D|a|t|a|b|a|s|e| |S|c|h|e|m|a| |(|C|o|n|c|e|p|t|u|a|l|)|
+|
+|`|`|`|s|q|l|
+|-|-| |C|o|r|e| |e|n|t|i|t|i|e|s|
+|a|u|d|i|t|s| |(|i|d|,| |s|t|a|t|e|,| |f|r|a|m|e|w|o|r|k|_|i|d|,| |t|a|r|g|e|t|_|e|n|d|_|d|a|t|e|,| |c|r|e|a|t|e|d|_|a|t|,| |c|l|o|s|e|d|_|a|t|)|
+|f|i|n|d|i|n|g|s| |(|i|d|,| |a|u|d|i|t|_|i|d|,| |c|o|n|t|r|o|l|_|i|d|,| |s|e|v|e|r|i|t|y|,| |s|t|a|t|e|,| |o|w|n|e|r|,| |d|u|e|_|d|a|t|e|,| |c|r|e|a|t|e|d|_|a|t|)|
+|r|e|m|e|d|i|a|t|i|o|n|s| |(|i|d|,| |f|i|n|d|i|n|g|_|i|d|,| |o|w|n|e|r|,| |s|t|a|t|e|,| |e|v|i|d|e|n|c|e|_|c|o|u|n|t|,| |c|r|e|a|t|e|d|_|a|t|,| |a|p|p|r|o|v|e|d|_|a|t|)|
+|e|v|i|d|e|n|c|e|_|u|p|l|o|a|d|s| |(|i|d|,| |r|e|m|e|d|i|a|t|i|o|n|_|i|d|,| |f|i|l|e|_|n|a|m|e|,| |f|i|l|e|_|p|a|t|h|,| |u|p|l|o|a|d|e|d|_|b|y|,| |u|p|l|o|a|d|e|d|_|a|t|)|
+|e|s|c|a|l|a|t|i|o|n|s| |(|i|d|,| |f|i|n|d|i|n|g|_|i|d|,| |p|r|i|o|r|i|t|y|,| |s|t|a|t|e|,| |c|r|e|a|t|e|d|_|a|t|,| |r|e|s|o|l|v|e|d|_|a|t|)|
+|
+|-|-| |R|e|f|e|r|e|n|c|e| |d|a|t|a|
+|c|o|n|t|r|o|l|_|l|i|b|r|a|r|i|e|s| |(|i|d|,| |f|r|a|m|e|w|o|r|k|,| |v|e|r|s|i|o|n|,| |s|t|a|t|e|,| |p|u|b|l|i|s|h|e|d|_|a|t|)|
+|c|o|n|t|r|o|l|s| |(|i|d|,| |l|i|b|r|a|r|y|_|i|d|,| |c|o|n|t|r|o|l|_|i|d|,| |d|e|s|c|r|i|p|t|i|o|n|,| |s|e|v|e|r|i|t|y|)|
+|u|s|e|r|s| |(|i|d|,| |e|m|a|i|l|,| |r|o|l|e|,| |i|s|_|a|c|t|i|v|e|,| |c|r|e|a|t|e|d|_|a|t|)|
+|
+|-|-| |A|u|d|i|t| |t|r|a|i|l|s|
+|a|u|d|i|t|_|s|t|a|t|e|_|h|i|s|t|o|r|y| |(|a|u|d|i|t|_|i|d|,| |f|r|o|m|_|s|t|a|t|e|,| |t|o|_|s|t|a|t|e|,| |t|r|a|n|s|i|t|i|o|n|e|d|_|b|y|,| |a|t|)|
+|f|i|n|d|i|n|g|_|s|t|a|t|e|_|h|i|s|t|o|r|y| |(|f|i|n|d|i|n|g|_|i|d|,| |f|r|o|m|_|s|t|a|t|e|,| |t|o|_|s|t|a|t|e|,| |t|r|a|n|s|i|t|i|o|n|e|d|_|b|y|,| |a|t|)|
+|r|e|m|e|d|i|a|t|i|o|n|_|a|p|p|r|o|v|a|l|_|h|i|s|t|o|r|y| |(|r|e|m|e|d|i|a|t|i|o|n|_|i|d|,| |f|r|o|m|_|s|t|a|t|e|,| |t|o|_|s|t|a|t|e|,| |t|r|a|n|s|i|t|i|o|n|e|d|_|b|y|,| |a|t|)|
+|`|`|`|
+|
+|#|#| |6|.| |D|e|p|l|o|y|m|e|n|t| |A|r|c|h|i|t|e|c|t|u|r|e|
+|
+|`|`|`|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |R|e|a|c|t| |S|P|A| |‚|î|Ç| |(|F|r|o|n|t|e|n|d|,| |d|e|p|l|o|y|e|d| |t|o| |C|D|N|)|
+|‚|î|Ç| |(|P|o|r|t| |3|0|0|0|)| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç| |H|T|T|P|S|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |F|a|s|t|A|P|I| |A|p|p| |‚|î|Ç| |(|B|a|c|k|e|n|d|,| |d|e|p|l|o|y|e|d| |t|o| |c|o|n|t|a|i|n|e|r|)|
+|‚|î|Ç| |(|P|o|r|t| |8|0|0|0|)| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|¨|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+| |‚|î|Ç| |J|D|B|C|
+|‚|î|å|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|ñ|º|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ê|
+|‚|î|Ç| |M|y|S|Q|L| |S|e|r|v|e|r| |‚|î|Ç| |(|P|e|r|s|i|s|t|e|n|t| |d|a|t|a|)|
+|‚|î|Ç| |(|P|o|r|t| |3|3|0|6|)| |‚|î|Ç|
+|‚|î|î|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|Ä|‚|î|ò|
+|`|`|`|
+|
+|*|*|S|c|a|l|i|n|g| |S|t|r|a|t|e|g|y|*|*|:|
+|-| |A|P|I|:| |H|o|r|i|z|o|n|t|a|l| |(|m|u|l|t|i|p|l|e| |c|o|n|t|a|i|n|e|r| |i|n|s|t|a|n|c|e|s|,| |l|o|a|d| |b|a|l|a|n|c|e|r|)|
+|-| |D|a|t|a|b|a|s|e|:| |V|e|r|t|i|c|a|l| |(|u|p|g|r|a|d|e|d| |M|y|S|Q|L| |i|n|s|t|a|n|c|e|,| |r|e|a|d| |r|e|p|l|i|c|a|s| |f|o|r| |d|a|s|h|b|o|a|r|d|s|)|
+|-| |S|t|o|r|a|g|e|:| |S|3|-|c|o|m|p|a|t|i|b|l|e| |(|f|o|r| |e|v|i|d|e|n|c|e| |f|i|l|e|s|,| |o|u|t| |o|f| |s|c|o|p|e| |M|V|P|)|
+|
+|-|-|-|
+|
+|*|*|L|a|s|t| |U|p|d|a|t|e|d|*|*|:| |2|0|2|6|-|1|2|-|1|9| |
+|*|*|N|e|x|t| |R|e|v|i|e|w|*|*|:| |A|f|t|e|r| |P|h|a|s|e| |3| |(|F|r|o|n|t|e|n|d| |i|m|p|l|e|m|e|n|t|a|t|i|o|n|)|

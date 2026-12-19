@@ -11,7 +11,7 @@
 
 **Integration**:
 - Input: Control library, organizational context, compliance targets
-- Output: Audit plan with AC-02, AC-03 (audit lifecycle, finding recording)
+- Output: Audit plan with , (audit lifecycle, finding recording)
 - Tools: FindingService, ControlLibraryService, AuditPlanRepository
 
 **Example Workflow**:

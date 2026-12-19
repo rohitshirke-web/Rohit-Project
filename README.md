@@ -33,7 +33,7 @@ poetry install
 poetry run uvicorn src.backend.main:app --reload
 ```
 
-**Backend running**: http://localhost:8000  
+**Backend running**: http://localhost:8000 
 **API Docs**: http://localhost:8000/docs
 
 ### Frontend Setup (Phase 3 - Optional)
@@ -59,15 +59,15 @@ npm start
 
 ```
 Controllers (FastAPI routes)
-  ↓
+ ↓
 Services (Business logic, state machines)
-  ↓
+ ↓
 Repositories (Database access, append-only audit log)
-  ↓
+ ↓
 Domain (Entities, value objects, business rules)
-  ↓
+ ↓
 Infrastructure (Auth, logging, health checks)
-  ↓
+ ↓
 Database (MySQL via SQLAlchemy ORM)
 ```
 
@@ -81,17 +81,17 @@ Database (MySQL via SQLAlchemy ORM)
 | **SLA Computation** | ✅ Complete | 20 unit tests | specs/sla-engine_spec.md |
 | **Remediation Workflow** | ✅ Complete | 14 unit tests | specs/remediation-workflow_spec.md |
 | **Dashboards & Escalation** | ✅ Complete | 13 unit tests | specs/dashboards_spec.md |
-| **RBAC & User Management** | ✅ Complete | 25 unit tests | AC-10 tests |
+| **RBAC & User Management** | ✅ Complete | 25 unit tests | tests |
 
 ### Key Domain Rules
 
 1. **Audit Lifecycle**: PLANNED → IN_PROGRESS → FINDINGS_RECORDED → REMEDIATION_IN_PROGRESS → CLOSED (immutable after CLOSED)
 2. **Finding State Machine**: OPEN → AWAITING_REVIEW → REMEDIATED | RE_OPEN (cyclic allowed)
 3. **SLA Arithmetic**: Integer days ONLY (no floating-point)
-   - CRITICAL: 7 days
-   - HIGH: 30 days
-   - MEDIUM: 60 days
-   - LOW: 90 days
+ - CRITICAL: 7 days
+ - HIGH: 30 days
+ - MEDIUM: 60 days
+ - LOW: 90 days
 4. **Separation of Duties**: Finding owner ≠ remediation reviewer (enforced at service layer)
 5. **Immutability**: Published controls immutable, closed audits immutable
 6. **Append-Only Audit Trails**: All decisions logged immutably
@@ -122,7 +122,7 @@ poetry run pytest tests/ --lf -v
 
 ### Test Coverage
 
-- **Unit Tests**: 115 tests covering AC-01 through AC-10
+- **Unit Tests**: 115 tests covering through 
 - **NFR Tests**: 19 tests covering non-functional requirements (logging, auth, health, SLA, immutability)
 - **Architecture Tests**: 3 test classes validating layering rules, immutability, and separation of duties
 - **Coverage Target**: 85%+ (currently achieved)
@@ -131,14 +131,14 @@ poetry run pytest tests/ --lf -v
 
 | File | Tests | Coverage |
 |------|-------|----------|
-| test_control_library.py | 9 | AC-01 (Control Library) |
-| test_audit_lifecycle.py | 9 | AC-02, AC-03 (Audit Planning) |
-| test_finding_service.py | 12 | AC-04 (Finding State Machine) |
-| test_sla_engine.py | 20 | AC-05 (SLA Computation) |
-| test_remediation_service.py | 14 | AC-06, AC-07 (Remediation) |
-| test_escalation_dashboards.py | 13 | AC-08, AC-09 (Escalation, Dashboards) |
-| test_user_management.py | 25 | AC-10 (RBAC & User Management) |
-| test_nfrs.py | 19 | NFR-01 through NFR-08 |
+| test_control_library.py | 9 | (Control Library) |
+| test_audit_lifecycle.py | 9 | , (Audit Planning) |
+| test_finding_service.py | 12 | (Finding State Machine) |
+| test_sla_engine.py | 20 | (SLA Computation) |
+| test_remediation_service.py | 14 | , (Remediation) |
+| test_escalation_dashboards.py | 13 | , (Escalation, Dashboards) |
+| test_user_management.py | 25 | (RBAC & User Management) |
+| test_nfrs.py | 19 | through |
 | test_layering.py | 10+ | Architecture constraints |
 
 ---
@@ -167,7 +167,7 @@ poetry run pytest tests/ --lf -v
 ### Module-Specific Documentation
 
 - **[src/backend/CLAUDE.md](src/backend/CLAUDE.md)** - Backend layering rules, service contracts, state machines
-- **[tests/CLAUDE.md](tests/CLAUDE.md)** - Test organization, AC-to-test mapping
+- **[tests/CLAUDE.md](tests/CLAUDE.md)** - Test organization
 
 ---
 
@@ -175,73 +175,73 @@ poetry run pytest tests/ --lf -v
 
 ```
 Rohit-Project/
-├── README.md                          # This file
-├── CLAUDE.md                          # Root architecture
-├── AGENTS.md                          # Infrastructure TOC
-├── plugin.json                        # Project substrate manifest
-├── .mcp.json                          # MCP configuration (Playwright active)
-├── pyproject.toml                     # Python dependencies
+├── README.md # This file
+├── CLAUDE.md # Root architecture
+├── AGENTS.md # Infrastructure TOC
+├── plugin.json # Project substrate manifest
+├── .mcp.json # MCP configuration (Playwright active)
+├── pyproject.toml # Python dependencies
 ├── .github/
-│   └── workflows/
-│       └── ci.yml                     # GitHub Actions CI/CD pipeline
+│ └── workflows/
+│ └── ci.yml # GitHub Actions CI/CD pipeline
 ├── .claude/
-│   ├── skills/
-│   │   ├── sla-evaluator.md
-│   │   ├── finding-state-validator.md
-│   │   └── evidence-validator.md
-│   ├── hooks/
-│   │   ├── finding-immutability-check.sh
-│   │   ├── role-boundary-check.sh
-│   │   └── sla-arithmetic-validator.sh
-│   ├── agents/
-│   │   ├── audit-planner-agent.md
-│   │   └── remediation-tracker-agent.md
-│   └── commands/
-│       ├── /audit-status
-│       └── /validate-finding
+│ ├── skills/
+│ │ ├── sla-evaluator.md
+│ │ ├── finding-state-validator.md
+│ │ └── evidence-validator.md
+│ ├── hooks/
+│ │ ├── finding-immutability-check.sh
+│ │ ├── role-boundary-check.sh
+│ │ └── sla-arithmetic-validator.sh
+│ ├── agents/
+│ │ ├── audit-planner-agent.md
+│ │ └── remediation-tracker-agent.md
+│ └── commands/
+│ ├── /audit-status
+│ └── /validate-finding
 ├── src/
-│   ├── backend/
-│   │   ├── CLAUDE.md                  # Backend architecture
-│   │   ├── main.py                    # FastAPI app entry point
-│   │   ├── controllers/               # HTTP route handlers
-│   │   ├── services/                  # Business logic (10 services)
-│   │   ├── repositories/              # Data access layer
-│   │   ├── domain/                    # Entities, enums, exceptions
-│   │   └── infrastructure/            # Auth, logging, health checks
-│   └── frontend/
-│       ├── package.json               # React dependencies
-│       ├── src/
-│       │   ├── index.js               # Entry point
-│       │   ├── components/            # React components (Phase 3)
-│       │   └── services/              # API client
-│       └── public/
+│ ├── backend/
+│ │ ├── CLAUDE.md # Backend architecture
+│ │ ├── main.py # FastAPI app entry point
+│ │ ├── controllers/ # HTTP route handlers
+│ │ ├── services/ # Business logic (10 services)
+│ │ ├── repositories/ # Data access layer
+│ │ ├── domain/ # Entities, enums, exceptions
+│ │ └── infrastructure/ # Auth, logging, health checks
+│ └── frontend/
+│ ├── package.json # React dependencies
+│ ├── src/
+│ │ ├── index.js # Entry point
+│ │ ├── components/ # React components (Phase 3)
+│ │ └── services/ # API client
+│ └── public/
 ├── tests/
-│   ├── CLAUDE.md                      # Test organization
-│   ├── unit/                          # 115 unit tests
-│   │   ├── test_control_library.py
-│   │   ├── test_audit_lifecycle.py
-│   │   ├── test_finding_service.py
-│   │   ├── test_sla_engine.py
-│   │   ├── test_remediation_service.py
-│   │   ├── test_escalation_dashboards.py
-│   │   ├── test_user_management.py
-│   │   └── test_nfrs.py
-│   ├── architecture/                  # 3 architecture test classes
-│   │   └── test_layering.py
-│   └── e2e/                           # E2E tests (Phase 3)
+│ ├── CLAUDE.md # Test organization
+│ ├── unit/ # 115 unit tests
+│ │ ├── test_control_library.py
+│ │ ├── test_audit_lifecycle.py
+│ │ ├── test_finding_service.py
+│ │ ├── test_sla_engine.py
+│ │ ├── test_remediation_service.py
+│ │ ├── test_escalation_dashboards.py
+│ │ ├── test_user_management.py
+│ │ └── test_nfrs.py
+│ ├── architecture/ # 3 architecture test classes
+│ │ └── test_layering.py
+│ └── e2e/ # E2E tests (Phase 3)
 ├── docs/
-│   ├── business-case.md               # Business context & value proposition
-│   ├── architecture.md                # Layered architecture + patterns
-│   ├── tdd.md                         # TDD discipline documentation
-│   └── SUBMISSION.md                  # Complete capstone submission
+│ ├── business-case.md # Business context & value proposition
+│ ├── architecture.md # Layered architecture + patterns
+│ ├── tdd.md # TDD discipline documentation
+│ └── SUBMISSION.md # Complete capstone submission
 └── specs/
-    ├── app_spec.md                    # Root specification
-    ├── controls-library_spec.md       # Feature: Control Library
-    ├── audit-plan_spec.md             # Feature: Audit Planning
-    ├── findings_spec.md               # Feature: Finding Recording
-    ├── sla-engine_spec.md             # Feature: SLA Computation
-    ├── remediation-workflow_spec.md   # Feature: Remediation
-    └── dashboards_spec.md             # Feature: Dashboards & Escalation
+ ├── app_spec.md # Root specification
+ ├── controls-library_spec.md # Feature: Control Library
+ ├── audit-plan_spec.md # Feature: Audit Planning
+ ├── findings_spec.md # Feature: Finding Recording
+ ├── sla-engine_spec.md # Feature: SLA Computation
+ ├── remediation-workflow_spec.md # Feature: Remediation
+ └── dashboards_spec.md # Feature: Dashboards & Escalation
 ```
 
 ---
@@ -463,7 +463,7 @@ For questions or issues:
 
 ---
 
-**Last Updated**: 2024-12-19  
+**Last Updated**: 2024-12-19 
 **Status**: ✅ Capstone Complete (All 8.1 Mandatory Requirements Verified)
 
 ---

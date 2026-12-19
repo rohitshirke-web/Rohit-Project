@@ -4,15 +4,15 @@
 
 ```
 Controllers (FastAPI routes)
-  ↓
+ ↓
 Services (Business logic, state machines)
-  ↓
+ ↓
 Repositories (Database access, append-only audit log)
-  ↓
+ ↓
 Domain (Entities, value objects, business rules)
-  ↓
+ ↓
 Infrastructure (Auth, logging, health checks)
-  ↓
+ ↓
 Database (MySQL via SQLAlchemy ORM)
 ```
 
@@ -29,11 +29,11 @@ Database (MySQL via SQLAlchemy ORM)
 - Validate input, format output
 
 **Files**:
-- `audit_controller.py`: POST/GET/PUT audits (AC-02, AC-03)
-- `finding_controller.py`: Finding CRUD + state transitions (AC-04, AC-05)
-- `remediation_controller.py`: Remediation workflows (AC-06, AC-07)
-- `dashboard_controller.py`: Compliance dashboards (AC-08, AC-09)
-- `user_controller.py`: User management + RBAC (AC-10)
+- `audit_controller.py`: POST/GET/PUT audits (, )
+- `finding_controller.py`: Finding CRUD + state transitions (, )
+- `remediation_controller.py`: Remediation workflows (, )
+- `dashboard_controller.py`: Compliance dashboards (, )
+- `user_controller.py`: User management + RBAC
 
 ---
 
@@ -129,7 +129,7 @@ PLANNED → IN_PROGRESS → FINDINGS_RECORDED → REMEDIATION_IN_PROGRESS → CL
 
 **Immutability Rule**: Once CLOSED, audit and all findings are immutable.
 
-**Tests**: `tests/unit/test_audit_lifecycle.py` (9 tests, AC-02, AC-03)
+**Tests**: `tests/unit/test_audit_lifecycle.py` (9 tests, , )
 
 ---
 
@@ -137,13 +137,13 @@ PLANNED → IN_PROGRESS → FINDINGS_RECORDED → REMEDIATION_IN_PROGRESS → CL
 
 ```
 OPEN → AWAITING_REVIEW → REMEDIATED | RE_OPEN
-                            ↓
-                       (cycle allowed)
+ ↓
+ (cycle allowed)
 ```
 
 **Duty Separation**: Owner submits, Reviewer (≠ Owner) approves.
 
-**Tests**: `tests/unit/test_finding_service.py` (12 tests, AC-04, AC-05)
+**Tests**: `tests/unit/test_finding_service.py` (12 tests, , )
 
 ---
 
@@ -157,12 +157,12 @@ HIGH = 30 days
 MEDIUM = 60 days
 LOW = 90 days
 
-due_date = created_date + severity_days  # Integer arithmetic
-days_remaining = max(0, due_date - today)  # Never negative
-escalated = days_remaining == 0  # Exactly at or past deadline
+due_date = created_date + severity_days # Integer arithmetic
+days_remaining = max(0, due_date - today) # Never negative
+escalated = days_remaining == 0 # Exactly at or past deadline
 ```
 
-**Tests**: `tests/unit/test_sla_engine.py` (20 tests, AC-05)
+**Tests**: `tests/unit/test_sla_engine.py` (20 tests, )
 
 **Edge Cases Validated**:
 - Leap years (Feb 28 → Mar 10 on non-leap, Feb 28 → Mar 6 on leap)
@@ -180,7 +180,7 @@ escalated = days_remaining == 0  # Exactly at or past deadline
 - SQL constraint: `reviewer_id ≠ owner_id`
 - Architecture test: `tests/architecture/test_layering.py:SeparationOfDutiesTest`
 
-**Tests**: `tests/unit/test_remediation_service.py::test_separate_duties_*` (5 tests, AC-06, AC-07)
+**Tests**: `tests/unit/test_remediation_service.py::test_separate_duties_*` (5 tests, , )
 
 ---
 
@@ -193,7 +193,7 @@ escalated = days_remaining == 0  # Exactly at or past deadline
 - `FindingRepository` stores state transition history
 - `RemediationRepository` tracks evidence uploads immutably
 
-**Tests**: `tests/unit/test_nfrs.py::test_nfr_append_only_history` (3 tests, NFR-02)
+**Tests**: `tests/unit/test_nfrs.py::test_nfr_append_only_history` (3 tests, )
 
 ---
 
@@ -208,7 +208,7 @@ escalated = days_remaining == 0  # Exactly at or past deadline
 | OWNER | Create findings, submit for review, upload evidence |
 | REVIEWER | View assigned findings, approve/reject remediation |
 
-**Tests**: `tests/unit/test_user_management.py` (25 tests, AC-10)
+**Tests**: `tests/unit/test_user_management.py` (25 tests, )
 
 ---
 

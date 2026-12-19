@@ -5,7 +5,7 @@ Manage remediation from evidence upload to approval.
 
 ## Acceptance Criteria
 
-### AC-06: Remediation Workflow
+### Remediation Workflow
 
 Upload evidence and track approval chain.
 
@@ -13,7 +13,7 @@ Upload evidence and track approval chain.
 **When** owner uploads evidence
 **Then** remediation state = EVIDENCE_UPLOADED
 
-### AC-06a: Approval Chain
+### Approval Chain
 
 Evidence approval requires separate reviewer (owner ≠ reviewer).
 
@@ -22,7 +22,7 @@ Evidence approval requires separate reviewer (owner ≠ reviewer).
 - Reviewer approves → finding state = REMEDIATED
 - Reviewer rejects → finding state = RE_OPEN
 
-### AC-07: Evidence Submission
+### Evidence Submission
 
 Evidence immutable after approval.
 

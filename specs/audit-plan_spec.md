@@ -5,7 +5,7 @@ Plan audits against control library with phased execution.
 
 ## Acceptance Criteria
 
-### AC-02: Create Audit Plan
+### Create Audit Plan
 
 Create audit with controls mapped from library.
 
@@ -13,7 +13,7 @@ Create audit with controls mapped from library.
 **When** creating new audit
 **Then** audit state = PLANNED, controls mapped, timeline set
 
-### AC-03: Audit Lifecycle
+### Audit Lifecycle
 
 Audit transitions through phases: PLANNED → IN_PROGRESS → FINDINGS_RECORDED → REMEDIATION_IN_PROGRESS → CLOSED
 

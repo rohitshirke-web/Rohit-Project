@@ -4,25 +4,25 @@
 
 ```
 tests/
-├── unit/                  # 115 unit tests (8 files)
-│   ├── test_audit_lifecycle.py        (9 tests, AC-02-03)
-│   ├── test_control_library.py        (9 tests, AC-01)
-│   ├── test_finding_service.py        (12 tests, AC-04)
-│   ├── test_sla_engine.py             (20 tests, AC-05)
-│   ├── test_remediation_service.py    (14 tests, AC-06-07)
-│   ├── test_escalation_dashboards.py  (13 tests, AC-08-09)
-│   ├── test_user_management.py        (25 tests, AC-10)
-│   └── test_nfrs.py                   (19 tests, NFR-01-08)
-├── architecture/          # 3+ architecture tests
-│   ├── __init__.py
-│   └── test_layering.py   (3 test classes, 10+ tests)
-└── e2e/                   # E2E tests (Playwright, Phase 3)
-    └── audit-workflow.spec.ts  (TBD)
+├── unit/ # 115 unit tests (8 files)
+│ ├── test_audit_lifecycle.py (9 tests, -03)
+│ ├── test_control_library.py (9 tests, )
+│ ├── test_finding_service.py (12 tests, )
+│ ├── test_sla_engine.py (20 tests, )
+│ ├── test_remediation_service.py (14 tests, -07)
+│ ├── test_escalation_dashboards.py (13 tests, -09)
+│ ├── test_user_management.py (25 tests, )
+│ └── test_nfrs.py (19 tests, -08)
+├── architecture/ # 3+ architecture tests
+│ ├── __init__.py
+│ └── test_layering.py (3 test classes, 10+ tests)
+└── e2e/ # E2E tests (Playwright, Phase 3)
+ └── audit-workflow.spec.ts (TBD)
 ```
 
-## AC-to-Test Mapping (10 Acceptance Criteria)
+## Test-to-Feature Mapping
 
-### AC-01: Control Library Creation & Versioning
+### Control Library Creation & Versioning
 **Tests**: `tests/unit/test_control_library.py`
 - ✅ test_publish_control_library
 - ✅ test_published_library_immutable
@@ -38,7 +38,7 @@ tests/
 
 ---
 
-### AC-02: Audit Planning & Lifecycle
+### Audit Planning & Lifecycle
 **Tests**: `tests/unit/test_audit_lifecycle.py`
 - ✅ test_create_audit_plan
 - ✅ test_audit_state_transition_planned_to_in_progress
@@ -54,15 +54,15 @@ tests/
 
 ---
 
-### AC-03: Finding Recording Against Controls
-**Tests**: `tests/unit/test_audit_lifecycle.py` (shared with AC-02)
+### Finding Recording Against Controls
+**Tests**: `tests/unit/test_audit_lifecycle.py` (shared with )
 - ✅ Control-to-finding mapping
 
 **Success Criteria**: Finding recording integrated into audit lifecycle ✅
 
 ---
 
-### AC-04: Finding State Machine
+### Finding State Machine
 **Tests**: `tests/unit/test_finding_service.py`
 - ✅ test_record_finding_state_open
 - ✅ test_submit_finding_for_review
@@ -81,7 +81,7 @@ tests/
 
 ---
 
-### AC-05: SLA Computation & Tracking
+### SLA Computation & Tracking
 **Tests**: `tests/unit/test_sla_engine.py`
 - ✅ test_sla_critical_7_days
 - ✅ test_sla_high_30_days
@@ -108,7 +108,7 @@ tests/
 
 ---
 
-### AC-06: Remediation Workflow & Evidence
+### Remediation Workflow & Evidence
 **Tests**: `tests/unit/test_remediation_service.py`
 - ✅ test_remediation_plan_creation
 - ✅ test_evidence_upload_tracking
@@ -129,15 +129,15 @@ tests/
 
 ---
 
-### AC-07: Evidence Submission & Approval
-**Tests**: `tests/unit/test_remediation_service.py` (shared with AC-06)
+### Evidence Submission & Approval
+**Tests**: `tests/unit/test_remediation_service.py` (shared with )
 - ✅ Evidence submission workflow integrated
 
 **Success Criteria**: Evidence approval chain validated ✅
 
 ---
 
-### AC-08: Escalation & Notifications
+### Escalation & Notifications
 **Tests**: `tests/unit/test_escalation_dashboards.py`
 - ✅ test_escalation_state_machine
 - ✅ test_overdue_finding_escalation
@@ -151,7 +151,7 @@ tests/
 
 ---
 
-### AC-09: Dashboards & Compliance Metrics
+### Dashboards & Compliance Metrics
 **Tests**: `tests/unit/test_escalation_dashboards.py`
 - ✅ test_compliance_summary_dashboard
 - ✅ test_remediation_progress_burndown
@@ -164,7 +164,7 @@ tests/
 
 ---
 
-### AC-10: RBAC & User Management
+### RBAC & User Management
 **Tests**: `tests/unit/test_user_management.py`
 - ✅ test_user_roles_admin
 - ✅ test_user_roles_auditor
@@ -199,20 +199,20 @@ tests/
 ## NFR Tests (8 Non-Functional Requirements)
 
 ### test_nfrs.py (19 tests)
-- ✅ test_nfr_sla_integer_days (NFR-01)
-- ✅ test_nfr_append_only_history (NFR-02)
-- ✅ test_nfr_sensitive_data_masking (NFR-03)
-- ✅ test_nfr_authentication_required (NFR-04)
-- ✅ test_nfr_rbac_enforced (NFR-04)
-- ✅ test_nfr_structured_logging_json (NFR-05)
-- ✅ test_nfr_structured_logging_correlation_id (NFR-05)
-- ✅ test_nfr_health_check_200 (NFR-06)
-- ✅ test_nfr_health_check_latency (NFR-06)
-- ✅ test_nfr_no_circular_dependencies (NFR-07)
-- ✅ test_nfr_layering_enforcement (NFR-07)
-- ✅ test_nfr_separation_of_duties (NFR-07)
-- ✅ test_nfr_state_machine_validation (NFR-08)
-- ✅ test_nfr_immutability_enforcement (NFR-08)
+- ✅ test_nfr_sla_integer_days
+- ✅ test_nfr_append_only_history
+- ✅ test_nfr_sensitive_data_masking
+- ✅ test_nfr_authentication_required
+- ✅ test_nfr_rbac_enforced
+- ✅ test_nfr_structured_logging_json
+- ✅ test_nfr_structured_logging_correlation_id
+- ✅ test_nfr_health_check_200
+- ✅ test_nfr_health_check_latency
+- ✅ test_nfr_no_circular_dependencies
+- ✅ test_nfr_layering_enforcement
+- ✅ test_nfr_separation_of_duties
+- ✅ test_nfr_state_machine_validation
+- ✅ test_nfr_immutability_enforcement
 - ... (19 total)
 
 ---
@@ -251,7 +251,7 @@ poetry run pytest tests/unit/test_sla_engine.py -v
 # Run with coverage
 poetry run pytest tests/ --cov=src.backend --cov-report=xml
 
-# Run only AC-tagged tests (AC-05 for example)
+# Run only Test tagged tests ( for example)
 poetry run pytest tests/ -k "test_sla" -v
 
 # Run architecture tests

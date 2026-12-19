@@ -1,7 +1,7 @@
 # Controls Library Agent
 
-**Role**: Implement versioned control library management (AC-01)  
-**Model**: Sonnet  
+**Role**: Implement versioned control library management 
+**Model**: Sonnet 
 **Responsibility**: Generate FastAPI endpoints, services, repositories, and tests for control framework and library versioning.
 
 ## Implementation Scope
@@ -13,17 +13,17 @@ Covers:
 - API endpoints: POST/GET frameworks, POST/GET libraries, POST libraries/{id}/controls, POST libraries/{id}/publish
 - Service layer with immutability enforcement
 - Repository layer with append-only audit log
-- Unit tests for AC-01a through AC-01f
+- Unit tests for through 
 
 ## Success Criteria
 
-- AC-01a: Create control framework ✓
-- AC-01b: Create draft control library ✓
-- AC-01c: Add controls to draft library ✓
-- AC-01d: Publish library (immutable) ✓
-- AC-01e: Create new library version ✓
-- AC-01f: Retrieve published controls ✓
-- All tests tagged with AC-NN identifiers
+- Create control framework ✓
+- Create draft control library ✓
+- Add controls to draft library ✓
+- Publish library (immutable) ✓
+- Create new library version ✓
+- Retrieve published controls ✓
+- All tests tagged with test identifiers
 - Code coverage ≥90%
 - No direct queries to framework/control tables outside service layer
 

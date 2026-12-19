@@ -22,13 +22,13 @@ SecureGate is an enterprise GRC (Governance, Risk, Compliance) platform for plan
 
 ```
 Controllers (FastAPI routes)
-  ↓
+ ↓
 Services (Business logic, state machines, SLA engine)
-  ↓
+ ↓
 Domain (Entities, value objects, business rules, exceptions)
-  ↓
+ ↓
 Repositories (Database access, append-only audit log)
-  ↓
+ ↓
 Database (MySQL)
 ```
 
@@ -70,7 +70,7 @@ Database (MySQL)
 
 ## Acceptance Criteria Hierarchy
 
-All acceptance criteria (AC-01 through AC-10) defined in `specs/app_spec.md` are binding. Each AC requires at least one corresponding test tagged with its AC-NN identifier.
+All acceptance criteria are defined in
 
 ## Claude Harness Foundation
 
@@ -138,4 +138,4 @@ npm test --prefix src/frontend/
 **Next CLAUDE.md files**:
 - `src/backend/CLAUDE.md` (backend layering, service contracts)
 - `src/frontend/CLAUDE.md` (React component structure, API bindings)
-- `tests/CLAUDE.md` (test organization, AC-to-test mapping)
+- `tests/CLAUDE.md` (test organization)

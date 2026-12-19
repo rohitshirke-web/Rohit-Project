@@ -68,7 +68,7 @@ Pre-commit: Validates finding state transitions, prevents invalid transitions.
 
 ### 5. Enforce AC Tags (`.claude/hooks/enforce-ac-tags.sh`)
 
-Pre-commit: Requires all tests include AC-NN acceptance criteria tags.
+Pre-commit: Requires all tests include acceptance criteria tags.
 
 ---
 
@@ -137,7 +137,7 @@ Validate finding state machine, duties, and audit trail.
 
 ---
 
-## Submission Checklist (Section 8.1)
+## Submission Checklist ()
 
 - [x] 1. Working Application (FastAPI + React ready)
 - [x] 2. docs/business-case.md (Problem, users, success metrics, domain rules)

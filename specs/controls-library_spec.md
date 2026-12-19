@@ -5,7 +5,7 @@ Control library for audit frameworks (ISO 27001, SOX, SOC 2, etc.).
 
 ## Acceptance Criteria
 
-### AC-01: Create Control Library
+### Create Control Library
 
 Publish versioned control library with 500+ controls organized by domain.
 
@@ -13,17 +13,17 @@ Publish versioned control library with 500+ controls organized by domain.
 **When** publishing new control library
 **Then** library becomes immutable, version incremented, audit log created
 
-### AC-01a: Library Versioning
+### Library Versioning
 - Version format: MAJOR.MINOR.PATCH
 - Each publish increments version
 - Previous versions remain accessible (read-only)
 
-### AC-01b: Control Organization
+### Control Organization
 - Controls grouped by domain (Access, Data, Operations, etc.)
 - Search by name, ID, or domain
 - Export to CSV/JSON
 
-### AC-01c: Immutability
+### Immutability
 - Published library cannot be edited
 - Published library cannot be deleted
 - Versioning allows framework updates without breaking audits

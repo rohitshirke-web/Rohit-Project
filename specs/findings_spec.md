@@ -5,7 +5,7 @@ Record, track, and remediate findings against audit controls.
 
 ## Acceptance Criteria
 
-### AC-04: Record Findings
+### Record Findings
 
 Record finding against control with severity level.
 
@@ -13,7 +13,7 @@ Record finding against control with severity level.
 **When** recording new finding
 **Then** finding state = OPEN, severity set, owner assigned
 
-### AC-04a: Finding State Machine
+### Finding State Machine
 
 Finding lifecycle: OPEN → AWAITING_REVIEW → REMEDIATED | RE_OPEN
 
