@@ -1,0 +1,3 @@
+[submodule "claude_harness_eng_v1"]
+	path = claude_harness_eng_v1
+	url = https://github.com/cwijayasundara/claude_harness_eng_v1.git
