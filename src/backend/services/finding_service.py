@@ -4,7 +4,7 @@ from uuid import UUID
 from datetime import datetime
 from sqlalchemy.orm import Session
 
-from ..domain.exceptions import SeparationOfDutiesViolationException
+from ..domain.exceptions import SeparationOfDutiesViolationException, InvalidFindingStateException
 from ..repositories.finding_repository import FindingRepository
 
 
