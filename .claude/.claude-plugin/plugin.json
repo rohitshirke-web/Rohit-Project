@@ -1,0 +1,34 @@
+{
+  "name": "securegate-grc-platform",
+  "version": "0.1.0",
+  "description": "AI-native compliance audit and remediation platform. Built on Claude Harness Engine with controls library, audit planning, findings recording, remediation workflow, and compliance dashboards.",
+  "author": {
+    "name": "SecureGate AI-Native Team"
+  },
+  "homepage": "https://github.com/rohitshirke-web/Rohit-Project",
+  "keywords": [
+    "compliance",
+    "grc",
+    "audit",
+    "remediation",
+    "iso-27001",
+    "soc2",
+    "cis",
+    "ai-native",
+    "harness"
+  ],
+  "agents": {
+    "controls-library-agent": "Implement controls library versioning and framework management (AC-01)",
+    "audit-planner-agent": "Implement audit state machine and lifecycle management (AC-02, AC-03)",
+    "finding-recorder-agent": "Implement finding recording and state transitions (AC-04, AC-07)",
+    "sla-engine-agent": "Implement severity-based SLA computation (AC-05)",
+    "escalation-agent": "Implement overdue finding escalation and tracking (AC-08)",
+    "dashboard-agent": "Implement compliance dashboards and reporting (AC-09)"
+  },
+  "skills": {
+    "state-machine-validator": "Validate audit and finding state transitions against spec",
+    "sla-evaluator": "Evaluate SLA computation correctness with integer-day arithmetic",
+    "separation-of-duties-checker": "Verify separation of duties in remediation approval",
+    "finding-immutability-enforcer": "Enforce append-only audit trails and immutability rules"
+  }
+}
