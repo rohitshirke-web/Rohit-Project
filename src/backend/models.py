@@ -61,6 +61,14 @@ class ControlLibraryModel(Base):
     def status(self):
         return ControlLibraryStatus.PUBLISHED if self.published_at else ControlLibraryStatus.DRAFT
 
+    @property
+    def is_published(self):
+        return self.published_at is not None
+
+    def assert_not_published(self):
+        if self.is_published:
+            raise ValueError(f"Library {self.library_id} is published and cannot be modified")
+
     def __repr__(self):
         return f"<ControlLibrary v{self.version}>"
 
