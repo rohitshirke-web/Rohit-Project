@@ -1,8 +1,57 @@
 {
+  "version": "1.0",
   "mcpServers": {
     "playwright": {
-      "command": "npx",
-      "args": ["@anthropic-ai/mcp-server-playwright"]
+      "name": "Playwright MCP",
+      "command": "node",
+      "args": ["-m", "mcp-playwright"],
+      "description": "Browser automation and E2E testing for SecureGate UI validation",
+      "enabled": true,
+      "environment": {
+        "PLAYWRIGHT_BROWSERS_PATH": "/opt/pw-browsers",
+        "CHROMIUM_EXECUTABLE_PATH": "/opt/pw-browsers/chromium"
+      },
+      "tools": [
+        "browser_launch",
+        "browser_goto",
+        "browser_screenshot",
+        "browser_fill",
+        "browser_click",
+        "browser_wait_for_selector",
+        "browser_wait_for_navigation"
+      ]
+    },
+    "github": {
+      "name": "GitHub MCP",
+      "enabled": true,
+      "description": "GitHub API for PR, issue, and workflow management"
+    },
+    "filesystem": {
+      "name": "Filesystem MCP",
+      "enabled": true,
+      "description": "File system operations for test artifacts and logs"
     }
+  },
+  "evaluator": {
+    "settings": {
+      "ui_validation": true,
+      "screenshot_dpi": 2,
+      "headless": true,
+      "timeout_seconds": 30
+    },
+    "test_browsers": ["chromium"],
+    "assertion_library": "playwright",
+    "trace_on_failure": true,
+    "artifact_path": "test-artifacts"
+  },
+  "frontend": {
+    "port": 3000,
+    "dev_server": "npm start",
+    "build": "npm run build"
+  },
+  "backend": {
+    "port": 8000,
+    "dev_server": "poetry run uvicorn src.backend.main:app --reload",
+    "api_docs": "http://localhost:8000/docs"
   }
 }
